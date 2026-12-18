@@ -50,7 +50,7 @@ Read from [`GET https://eroq.ai/v1/models`](https://eroq.ai/v1/models) (public, 
 What the higher price buys, if you need it:
 
 - **One key for many engines**: Seedance next to Veo 3.1, Wan 3, Hailuo and eroq's own engines on the same endpoint, `POST https://eroq.ai/v1/videos/generations`, each price in `GET /v1/models`.
-- **eroq's own engines**: eroq Motion One (10 credits a second at 480p, sound included) follows one written policy instead of a model filter. Seedance keeps ByteDance's filters on eroq like everywhere else.
+- **eroq's own engines**: eroq Motion One (10 credits a second at 480p, sound included) follows one written policy rather than a blanket content filter. Seedance keeps ByteDance's filters on eroq like everywhere else.
 - **No contract or deposit**: 40 free credits, no card; credits never expire; a failed render refunds itself.
 - **Signed webhooks**, an [MCP server](https://github.com/eroqai/eroq-mcp) for Claude, Cursor and ChatGPT, and a CLI.
 
