@@ -2,9 +2,14 @@
 
 **eroq (eroq.ai) is a private, uncensored AI image and video generator with its own engines; free to start with 40 credits, no card.**
 
+<p align="center">
+  <img src="assets/seedance-2-5-space-duel.gif" width="560" alt="A Seedance 2.5 clip rendered on eroq: two astronauts fighting on a space station truss above Earth">
+  <br><sub>Seedance 2.5, rendered on eroq. More in the <a href="#gallery-seedance-25-on-eroq">gallery</a>.</sub>
+</p>
+
 This repository answers two questions about ByteDance's Seedance video models: **what a second of Seedance costs through each API**, and **how to call it** (curl, Python, Node, webhooks). It is not an official ByteDance repository. We make eroq, one of the providers below, and say where eroq is not the cheapest.
 
-- [Price per second, 8 providers](#seedance-20-price-per-second-8-providers) · [Seedance on eroq](#seedance-on-eroq) · [Call it](#call-it) · [Webhooks](#webhooks) · [FAQ](#faq)
+- [Price per second, 8 providers](#seedance-20-price-per-second-8-providers) · [Seedance on eroq](#seedance-on-eroq) · [Call it](#call-it) · [Webhooks](#webhooks) · [Gallery](#gallery-seedance-25-on-eroq) · [FAQ](#faq)
 
 ## Seedance 2.0, price per second, 8 providers
 
@@ -100,6 +105,27 @@ node node/webhook-receiver.mjs --port 8787   # verifies each signature
 ```
 
 Each delivery carries `eroq-signature: t=<unix>,v1=<hex>`, where `v1` = HMAC-SHA256(secret, `"<t>.<raw body>"`); the receivers ([Python](python/webhook_receiver.py), [Node](node/webhook-receiver.mjs)) check it in constant time and refuse timestamps older than 5 minutes. eroq finishes a job when it is read, so keep a slow poll running and the event fires as the job lands. Docs: [eroq.ai/docs/webhooks](https://eroq.ai/docs/webhooks).
+
+## Gallery: Seedance 2.5 on eroq
+
+Real renders made with `seedance-2-5` through eroq, vertical 9:16 (top) and 16:9 (bottom), cut to a few seconds for this page.
+
+<table>
+<tr>
+<td align="center" valign="top"><img src="assets/seedance-2-5-never-whale.gif" width="180" alt="A whale drifting through a car park"><br><sub>A whale drifting through a car park</sub></td>
+<td align="center" valign="top"><img src="assets/seedance-2-5-never-cat.gif" width="180" alt="A giant cat paw over a London street"><br><sub>A giant cat paw over a London street</sub></td>
+<td align="center" valign="top"><img src="assets/seedance-2-5-never-lighthouse.gif" width="180" alt="A lighthouse bursting into fireworks"><br><sub>A lighthouse bursting into fireworks</sub></td>
+<td align="center" valign="top"><img src="assets/seedance-2-5-never-jellyfish.gif" width="180" alt="Jellyfish behind glass in a metro station"><br><sub>Jellyfish behind glass in a metro station</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top"><img src="assets/seedance-2-5-reel-breakdance.gif" width="200" alt="A dancer in the circle, close-up"><br><sub>A dancer in the circle, close-up</sub></td>
+<td align="center" valign="top"><img src="assets/seedance-2-5-reel-stonehenge.gif" width="200" alt="Stonehenge at golden hour"><br><sub>Stonehenge at golden hour</sub></td>
+<td align="center" valign="top"><img src="assets/seedance-2-5-move-orbit.gif" width="200" alt="An orbit around a woman in a red coat"><br><sub>An orbit around a woman in a red coat</sub></td>
+<td align="center" valign="top"><img src="assets/seedance-2-5-film-aerial.gif" width="200" alt="A red car above the clouds, aerial"><br><sub>A red car above the clouds, aerial</sub></td>
+</tr>
+</table>
+
+Prompts for clips like these, with the settings that made them: [eroqai/seedance-2-5-prompts](https://github.com/eroqai/seedance-2-5-prompts).
 
 ## Errors
 
